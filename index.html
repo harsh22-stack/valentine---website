@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentine Surprise 💝</title>
+
+<!-- Stylish Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.6s ease;
+  overflow: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.96);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.hidden {
+  display: none;
+}
+
+h1 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+button {
+  padding: 12px 26px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+#refreshBtn,
+#yesBtn {
+  background: #ff5e8e;
+  color: #fff;
+}
+
+#noBtn {
+  background: #e0e0e0;
+}
+
+#buttons {
+  position: relative;
+  transition: opacity 0.5s ease;
+}
+
+#emoji {
+  font-size: 32px;
+  margin-top: 12px;
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- 404 Screen -->
+  <div id="errorScreen">
+    <h1>404 😕</h1>
+    <p>Page Not Found</p>
+    <button id="refreshBtn">Refresh</button>
+  </div>
+
+  <!-- Valentine Screen -->
+  <div id="valentineScreen" class="hidden">
+    <h1>Will you be my Valentine Yash baby? 💖</h1>
+
+    <div id="buttons">
+      <button id="yesBtn">YES</button>
+      <button id="noBtn">NO</button>
+    </div>
+
+    <div id="emoji">🙏</div>
+
+    <div id="yesMessage" class="hidden">
+      <p>
+        <strong>By clicking YES you agree to:</strong><br><br>
+        Timely day ends ⏰<br>
+        Barter Campaigns 🤝<br>
+        Payment timeline 25 days 💸<br><br>
+        Effective immediately! 🚀
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const refreshBtn = document.getElementById("refreshBtn");
+const errorScreen = document.getElementById("errorScreen");
+const valentineScreen = document.getElementById("valentineScreen");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const buttons = document.getElementById("buttons");
+const yesMessage = document.getElementById("yesMessage");
+const emoji = document.getElementById("emoji");
+
+let noClicks = 0;
+
+// Show Valentine screen
+refreshBtn.addEventListener("click", () => {
+  errorScreen.classList.add("hidden");
+  valentineScreen.classList.remove("hidden");
+});
+
+// YES action
+yesBtn.addEventListener("click", () => {
+  yesMessage.classList.remove("hidden");
+
+  setTimeout(() => {
+    buttons.style.opacity = "0";
+  }, 1000);
+
+  startConfetti();
+});
+
+// NO action
+noBtn.addEventListener("click", () => {
+  noClicks++;
+
+  const maxX = window.innerWidth - noBtn.offsetWidth;
+  const maxY = window.innerHeight - noBtn.offsetHeight;
+
+  noBtn.style.position = "fixed";
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+
+  document.body.style.background = randomGradient();
+
+  if (noClicks >= 2) {
+    emoji.textContent = "😭";
+  }
+});
+
+// Confetti logic
+function startConfetti() {
+  const endTime = Date.now() + 5000;
+
+  const interval = setInterval(() => {
+    if (Date.now() > endTime) {
+      clearInterval(interval);
+      return;
+    }
+
+    const confetti = document.createElement("div");
+    confetti.className = "confetti";
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.background = randomColor();
+    confetti.style.animationDuration = Math.random() * 3 + 2 + "s";
+
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 5000);
+  }, 120);
+}
+
+function randomColor() {
+  return `hsl(${Math.random() * 360}, 100%, 70%)`;
+}
+
+function randomGradient() {
+  return `linear-gradient(135deg,
+    hsl(${Math.random()*360}, 80%, 85%),
+    hsl(${Math.random()*360}, 80%, 90%)
+  )`;
+}
+</script>
+
+</body>
+</html>
